@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Idul Fitri Tarangga</title>
+
+<style>
+body {
+  margin:0;
+  overflow:hidden;
+  font-family:sans-serif;
+}
+
+/* CONTAINER */
+.container {
+  display:flex;
+  width:400vw;
+  height:100vh;
+  transition: transform 1s ease-in-out;
+}
+
+/* SLIDE */
+.slide {
+  width:100vw;
+  height:100vh;
+  flex-shrink:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* BACKGROUND */
+.slide1 { background: linear-gradient(#c1fba4,#fdfcfb); }
+.slide2 { background: linear-gradient(#dcedc1,#ffd3b6); }
+.slide3 { background: linear-gradient(#ffd3b6,#ffaaa5); }
+.slide4 { background: linear-gradient(#a8e6cf,#ffdfba); }
+
+/* TEXT */
+h1 { font-size:3em; color:#1b4332; }
+h2 { font-size:2em; color:#2d6a4f; }
+p  { font-size:1.4em; color:#344e41; line-height:1.7; }
+
+.maaf {
+  font-size:1.8em;
+  color:#d00000;
+  font-weight:bold;
+}
+
+/* MASJID SVG */
+.mosque {
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:200px;
+}
+
+.mosque svg {
+  width:100%;
+  height:100%;
+}
+
+/* BULAN */
+.moon {
+  position:absolute;
+  top:60px;
+  right:60px;
+  width:80px;
+  height:80px;
+  background:white;
+  border-radius:50%;
+  box-shadow:0 0 40px white;
+}
+
+/* BINTANG */
+.star {
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  opacity:0.8;
+}
+
+/* TAP */
+.tap {
+  position:absolute;
+  bottom:20px;
+  font-size:12px;
+  opacity:0.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="slides">
+
+  <!-- SLIDE 1 -->
+  <div class="slide slide1">
+    <div class="moon"></div>
+
+    <div>
+      <h1>🌙 Selamat Hari Raya Idul Fitri 🌙</h1>
+      <h2>1447 H</h2>
+      <p class="maaf">Mohon Maaf Lahir dan Batin 🙏</p>
+      <p>Minal Aidzin Wal Faizin</p>
+    </div>
+
+    <div class="mosque">
+      <svg viewBox="0 0 1000 200">
+        <rect width="1000" height="200" fill="#2d6a4f"/>
+        <circle cx="200" cy="100" r="60" fill="#40916c"/>
+        <circle cx="500" cy="80" r="80" fill="#40916c"/>
+        <circle cx="800" cy="100" r="60" fill="#40916c"/>
+      </svg>
+    </div>
+
+    <div class="tap">Tap ➡️</div>
+  </div>
+
+  <!-- SLIDE 2 -->
+  <div class="slide slide2">
+    <div>
+      <h1>✨ Pantun Lebaran ✨</h1>
+      <p>
+      Pergi ke masjid di pagi hari,<br>
+      Membawa hati yang suci berseri,<br>
+      Hari kemenangan kini menghampiri,<br>
+      Mari saling memaafkan sepenuh hati 🤍
+      </p>
+    </div>
+
+    <div class="mosque">
+      <svg viewBox="0 0 1000 200">
+        <rect width="1000" height="200" fill="#6c757d"/>
+        <circle cx="300" cy="100" r="70" fill="#adb5bd"/>
+        <circle cx="700" cy="100" r="70" fill="#adb5bd"/>
+      </svg>
+    </div>
+
+    <div class="tap">Tap ➡️</div>
+  </div>
+
+  <!-- SLIDE 3 -->
+  <div class="slide slide3">
+    <div>
+      <h1>💌 Dari Tarangga 💌</h1>
+      <p>
+      Di hari yang fitri ini,<br><br>
+      <span class="maaf">aku memohon maaf</span><br>
+      atas segala salah dan khilaf 🙏<br><br>
+      Semoga kita selalu diberi kesehatan<br>
+      dan kebahagiaan 🤲
+      </p>
+    </div>
+
+    <div class="mosque">
+      <svg viewBox="0 0 1000 200">
+        <rect width="1000" height="200" fill="#6d6875"/>
+        <circle cx="500" cy="100" r="80" fill="#b5838d"/>
+      </svg>
+    </div>
+
+    <div class="tap">Tap ➡️</div>
+  </div>
+
+  <!-- SLIDE 4 -->
+  <div class="slide slide4">
+    <div>
+      <h1>🌟 Sampai Jumpa 🌟</h1>
+      <p>
+      Semoga kita dipertemukan kembali<br>
+      di Ramadhan berikutnya ✨<br><br>
+      Selamat merayakan bersama keluarga 🏡💚
+      </p>
+    </div>
+
+    <div class="mosque">
+      <svg viewBox="0 0 1000 200">
+        <rect width="1000" height="200" fill="#2a9d8f"/>
+      </svg>
+    </div>
+
+    <div class="tap">Tap ulang 🔄</div>
+  </div>
+
+</div>
+
+<audio id="bgm" loop>
+  <source src="Instrument Musik Ramadhan dan Idul Fitri Islamic Music Instrument for Ramadhan and Idul Fitri.mp3">
+</audio>
+
+<script>
+let index = 0;
+let started = false;
+let slides = document.getElementById("slides");
+
+document.body.onclick = () => {
+  if(!started){
+    document.getElementById("bgm").play();
+    started = true;
+  }
+
+  index++;
+  if(index > 3) index = 0;
+
+  slides.style.transform = "translateX(-" + (index * 100) + "vw)";
+};
+</script>
+
+</body>
+</html>
